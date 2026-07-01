@@ -1,0 +1,78 @@
+seed: 42
+
+data:
+  sample_rate: 16000
+  n_mels: 80
+  n_fft: 512
+  hop_length: 160
+
+  # Paths are resolved relative to this config file.
+  train_data_path: data/train
+  val_data_path: data/val
+
+  concat_min: 2
+  concat_max: 4
+  silence_min: 0.1
+  silence_max: 0.2
+
+  # Used only when train_data_path and val_data_path point to the same directory.
+  train_ratio: 0.9
+
+  # Randomly generated sequence samples per epoch.
+  train_samples_per_epoch: 1000
+  val_samples_per_epoch: 200
+
+model:
+  d_model: 256
+  num_heads: 4
+  d_ff: 1024
+  num_decoder_layers: 4
+  hidden_size: 256
+  num_lstm_layers: 2
+
+  audio_dim: 80
+  vocab_size: 13
+  max_seq_len: 2048
+  max_decode_len: 100
+
+  pad_token_id: 0
+  sos_token_id: 1
+  eos_token_id: 2
+  dropout: 0.1
+
+training:
+  batch_size: 16
+  num_epochs: 50
+  accumulation_steps: 1
+
+  optimizer: AdamW
+  learning_rate: 0.0003
+  weight_decay: 0.01
+  grad_clip: 1.0
+
+  save_interval: 5
+  log_interval: 100
+  eval_interval: 1
+  checkpoint_dir: checkpoints
+  log_dir: runs/audio_seq2seq
+
+  # Use "auto" to prefer CUDA when available and fall back to CPU.
+  device: auto
+  num_workers: 0
+  pin_memory: false
+
+labels:
+  digit_labels:
+    0: "零"
+    1: "一"
+    2: "二"
+    3: "三"
+    4: "四"
+    5: "五"
+    6: "六"
+    7: "七"
+    8: "八"
+    9: "九"
+  pad_token: "<PAD>"
+  sos_token: "<SOS>"
+  eos_token: "<EOS>"

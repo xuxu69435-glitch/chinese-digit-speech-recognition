@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local data and generated artifacts
+data/
+checkpoints/
+runs/
+logs/
+local_artifacts/
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.wav
+*.flac
+*.mp3
+*.npy
+*.npz
+
+# Local image artifacts
+*.jpg
+*.jpeg
+*.png
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
